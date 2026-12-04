@@ -15,7 +15,7 @@ npm run config:check
 APP_ENV=stage npm run dev
 ```
 
-Do not commit real credentials. Alternatively set `NODE_CONFIG_DIR` to an absolute private configuration directory. `APP_ENV=stage` selects stage demo behavior. The sample environment uses port 3002.
+Do not commit real credentials. Alternatively set `NODE_CONFIG_DIR` to an absolute private configuration directory. `APP_ENV=stage` selects stage demo behavior. The default port is 8080; set `PORT` to override it.
 
 ## Logging
 

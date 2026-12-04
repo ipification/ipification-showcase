@@ -226,7 +226,7 @@ locally and do not paste real tokens, authorization codes, signed states, or
 phone numbers into source control or documentation:
 
 ```bash
-curl --request POST "http://localhost:3002/api/play-integrity/verify" --header "Content-Type: application/json" --data '{"attempt_id":"<attempt-id>","integrity_token":"<fresh-token-from-android>"}'
+curl --request POST "http://localhost:8080/api/play-integrity/verify" --header "Content-Type: application/json" --data '{"attempt_id":"<attempt-id>","integrity_token":"<fresh-token-from-android>"}'
 ```
 
 The successful response contains only:

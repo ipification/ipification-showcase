@@ -6,11 +6,11 @@ describe("Express HTTP adapter", () => {
     const req = Object.assign(Readable.from([]), {
       method: "GET",
       originalUrl: "/auth/status?state=a%2Bb",
-      headers: { host: "localhost:3002", "x-showcase-peer-ip": "spoofed" },
+      headers: { host: "localhost:8080", "x-showcase-peer-ip": "spoofed" },
       socket: { remoteAddress: "127.0.0.2" },
     });
     const request = toWebRequest(req as never);
-    expect(request.url).toBe("http://localhost:3002/auth/status?state=a%2Bb");
+    expect(request.url).toBe("http://localhost:8080/auth/status?state=a%2Bb");
     expect(request.headers.get("x-showcase-peer-ip")).toBe("127.0.0.2");
   });
   it("retains redirect and separate cookies", async () => {

@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-const port = process.env.E2E_PORT || "3002";
+const port = process.env.E2E_PORT || "8080";
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: false,

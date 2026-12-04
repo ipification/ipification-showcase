@@ -44,7 +44,7 @@ test("touch users can switch every flow tab on mobile Chrome", async ({
     hasTouch: true,
     userAgent:
       "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
-    baseURL: `http://127.0.0.1:${process.env.E2E_PORT || "3002"}`,
+    baseURL: `http://127.0.0.1:${process.env.E2E_PORT || "8080"}`,
   });
   const page = await context.newPage();
   try {
@@ -72,7 +72,7 @@ test("server render shows loading until browser preferences are ready", async ({
 }) => {
   const context = await browser.newContext({
     javaScriptEnabled: false,
-    baseURL: `http://127.0.0.1:${process.env.E2E_PORT || "3002"}`,
+    baseURL: `http://127.0.0.1:${process.env.E2E_PORT || "8080"}`,
   });
   try {
     const page = await context.newPage();

@@ -4,7 +4,7 @@ import { readBody } from "@/shared/server/http/body";
 test("public origin and verification hostname come from the trusted incoming request", () => {
   expect(
     resolveRequestIdentity(
-      new Request("http://internal:3002/", {
+      new Request("http://internal:8080/", {
         headers: {
           "x-forwarded-host": "Verify.Example:443",
           "x-forwarded-proto": "https",

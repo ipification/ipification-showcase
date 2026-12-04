@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-const port = process.env.E2E_PORT || "3002";
+const port = process.env.E2E_PORT || "8080";
 const { privateKey, publicKey } = generateKeyPairSync("rsa", {
   modulusLength: 2048,
 });

@@ -10,9 +10,9 @@ services:
       APP_ENV: ${SHOWCASE_APP_ENV:-stage}
       LOG_LEVEL: ${LOG_LEVEL:-}
       TRUST_PROXY_HOPS: ${SHOWCASE_TRUST_PROXY_HOPS:-0}
-      PORT: 3002
+      PORT: 8080
     ports:
-      - '3002:3002'
+      - '8080:8080'
     volumes:
       - type: bind
         source: ./config/default.json
@@ -21,7 +21,7 @@ services:
         bind:
           create_host_path: false
     healthcheck:
-      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3002/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:8080/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
       timeout: 5s
       retries: 3

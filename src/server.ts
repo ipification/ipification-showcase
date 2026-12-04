@@ -6,7 +6,7 @@ initializeConfigEnvironment({
 });
 const { createApp } = await import("./app");
 const { logger } = await import("./shared/server/common/logger");
-const port = Number(process.env.PORT || 3002);
+const port = Number(process.env.PORT || 8080);
 const server = createApp().listen(port, "0.0.0.0", () => {
   logger.info({ port }, "Showcase listening");
   if (process.env.NODE_ENV !== "production") {

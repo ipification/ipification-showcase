@@ -14,7 +14,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 
 FROM node:24.22.0-bookworm-slim AS runtime
 WORKDIR /usr/app
-ENV NODE_ENV=production PORT=3002
+ENV NODE_ENV=production PORT=8080
 COPY --from=production-dependencies /usr/app/node_modules ./node_modules
 COPY --from=builder /usr/app/public ./public
 COPY --from=builder /usr/app/config ./config
@@ -24,5 +24,5 @@ COPY --from=builder /usr/app/src ./src
 COPY --from=builder /usr/app/package.json /usr/app/tsconfig.json ./
 RUN mkdir -p /run/showcase-config && chown -R node:node /usr/app /run/showcase-config
 USER node
-EXPOSE 3002
+EXPOSE 8080
 CMD ["node", "--import", "tsx", "src/server.ts"]

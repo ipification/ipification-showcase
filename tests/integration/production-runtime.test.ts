@@ -28,7 +28,7 @@ test.runIf(!!process.env.TEST_DOCKER_IMAGE)(
       "--name",
       app,
       "-p",
-      `127.0.0.1:${port}:3002`,
+      `127.0.0.1:${port}:8080`,
       "-e",
       "NODE_ENV=production",
       "-e",
