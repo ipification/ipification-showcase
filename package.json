@@ -16,7 +16,7 @@
     "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test",
     "config:check": "node scripts/check-config.mjs",
-    "docs:build": "typedoc"
+    "docs:build": "patch-package --error-on-fail && typedoc"
   },
   "dependencies": {
     "@isaacs/ttlcache": "^2.1.5",
@@ -45,10 +45,16 @@
     "@types/node": "^26.6.6",
     "@types/qs": "^6.15.1",
     "eslint": "^10.15.0",
+    "patch-package": "8.0.1",
     "prettier": "^3.10.1",
-    "typedoc": "^0.28.20",
+    "typedoc": "0.28.20",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.1"
+  },
+  "overrides": {
+    "typedoc": {
+      "minimatch": "^11.0.13"
+    }
   }
 }

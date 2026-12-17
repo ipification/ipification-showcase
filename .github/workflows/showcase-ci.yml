@@ -37,6 +37,8 @@ jobs:
         run: npm run typecheck
       - name: Build
         run: npm run build
+      - name: Build API reference
+        run: npm run docs:build
       - name: Unit and API tests
         run: npm test
       - name: Integration tests
